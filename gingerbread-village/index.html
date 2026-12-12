@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gingerbread Village | Guildmas Stop O</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="night">
+  <header class="masthead">
+    <p class="eyebrow">Guildmas · Stop O</p>
+    <h1>Gingerbread Village</h1>
+    <p class="intro">A little village under a sugar-dusted sky. Tap a house or a candy cane to unwrap a holiday surprise.</p>
+    <button id="theme-toggle" type="button" aria-pressed="true">Night lights: <span id="theme-label">On</span></button>
+  </header>
+  <main class="village" aria-label="Explore the village">
+    <div class="sky" aria-hidden="true"><span class="orb"></span></div>
+    <div class="hill hill-back" aria-hidden="true"></div>
+    <div class="hill hill-front" aria-hidden="true"></div>
+    <div class="trees" aria-hidden="true">
+      <span class="tree"></span><span class="tree"></span><span class="tree"></span><span class="tree"></span><span class="tree"></span>
+    </div>
+    <div class="houses">
+      <button class="house house-one" type="button" data-wish="bakery">
+        <span class="roof" aria-hidden="true"></span>
+        <span class="facade" aria-hidden="true"><span class="window"></span><span class="window"></span><span class="door"></span></span>
+        <span class="house-label">Cinnamon Bakery</span>
+      </button>
+      <button class="house house-two" type="button" data-wish="post">
+        <span class="roof" aria-hidden="true"></span>
+        <span class="facade" aria-hidden="true"><span class="window"></span><span class="window"></span><span class="door"></span></span>
+        <span class="house-label">North Pole Post</span>
+      </button>
+      <button class="house house-three" type="button" data-wish="inn">
+        <span class="roof" aria-hidden="true"></span>
+        <span class="facade" aria-hidden="true"><span class="window"></span><span class="window"></span><span class="door"></span></span>
+        <span class="house-label">Cocoa Inn</span>
+      </button>
+    </div>
+    <button class="candy candy-one" type="button" data-wish="peppermint" aria-label="Peppermint cane"><span class="candy-hook" aria-hidden="true"></span></button>
+    <button class="candy candy-two" type="button" data-wish="candy" aria-label="Striped candy cane"><span class="candy-hook" aria-hidden="true"></span></button>
+    <canvas id="snow" aria-hidden="true"></canvas>
+  </main>
+  <footer class="footnote">Baked for the 12 Days of Guildmas.</footer>
+  <dialog id="wish" aria-labelledby="wish-title" aria-describedby="wish-message">
+    <span class="burst" aria-hidden="true">✦</span>
+    <h2 id="wish-title"></h2>
+    <p id="wish-message"></p>
+    <button id="wish-close" type="button" autofocus>Back to the village</button>
+  </dialog>
+</body>
+</html>

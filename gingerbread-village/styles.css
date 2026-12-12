@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body {
+  --paper: #102e2d; --ink: #fff0d1; --accent: #efc887; --muted: #d4e1cd;
+  --sky-top: #17434b; --sky-low: #659596; --drift: #bbd7cf; --snow: #f3ecda;
+  --lamp: #ffca65; --shine: #ffc66b99;
+  margin: 0; min-height: 100vh; padding: clamp(20px,4vw,55px) clamp(14px,5vw,80px) 20px;
+  background: radial-gradient(ellipse at 50% 38%, transparent 25%, #001a1626), var(--paper);
+  color: var(--ink); font-family: Georgia, 'Times New Roman', serif; text-align: center;
+}
+body[data-theme='day'] {
+  --paper: #f5ead8; --ink: #253e36; --accent: #864426; --muted: #42584c;
+  --sky-top: #82c3d0; --sky-low: #ffdfae; --drift: #c4daca; --snow: #fff5df;
+  --lamp: #bee2d9; --shine: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid #ffb649; outline-offset: 4px; box-shadow: 0 0 0 6px #253c38; }
+.masthead { max-width: 78rem; margin: auto; }
+.eyebrow, .footnote, #theme-toggle, #wish button { font-family: system-ui,sans-serif; }
+.eyebrow { display:flex; justify-content:center; align-items:center; gap: 1em; color:var(--accent); margin:0; font-size:.7rem; font-weight:750; text-transform:uppercase; letter-spacing:.25em; }
+.eyebrow::before,.eyebrow::after { content:''; width:clamp(24px,6vw,76px); border-top:1px solid currentColor; }
+h1 { font-size:clamp(2.65rem,7vw,6.8rem); line-height:1; letter-spacing:-.055em; margin:.2em 0 .16em; font-weight:normal; text-wrap:balance; }
+.intro { font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.55; max-width:37em; margin:0 auto 1em; color:var(--muted); text-wrap:balance; }
+#theme-toggle, #wish button { border:1px solid currentColor; border-radius:2em; background:transparent; color:var(--accent); padding:.65em 1.25em; font-size:.8rem; font-weight:650; min-height:44px; }
+#theme-toggle::before { content:'✦'; margin-right:.5em; }
+.village { position:relative; isolation:isolate; overflow:hidden; max-width:76rem; height:clamp(320px,34vw,475px); margin:1.55rem auto 0; border:1px solid var(--accent); border-radius:48% 48% 8px 8px / 11% 11% 8px 8px; background:var(--sky-top); box-shadow:0 9px 22px #00170926; }
+.sky,.trees,.houses,#snow { position:absolute; inset:0; }
+.sky { background:radial-gradient(ellipse at 1px 2px,#ffefd9 1px,transparent 1.6px) 0 0 / 83px 61px,radial-gradient(circle at 3px 5px,#ffefd999 1px,transparent 1.5px) 13px 21px / 53px 87px,linear-gradient(var(--sky-top),var(--sky-low) 82%); }
+.orb { position:absolute; right:18%; top:12%; width:clamp(34px,5vw,70px); aspect-ratio:1; border-radius:50%; background:#ffedbd; box-shadow:0 0 0 7px #fff1b60d,0 0 0 15px #fff1b609,0 0 35px #ffe4a74d; }
+[data-theme='day'] .orb { background:#fff3b1; box-shadow:0 0 30px #fff6bd; }
+.hill { position:absolute; width:140%; height:57%; border-radius:50% 50% 0 0; }
+.hill-back { left:-27%; bottom:-13%; background:var(--drift); transform:rotate(5deg); }
+.hill-front { right:-23%; bottom:-20%; background:var(--snow); transform:rotate(-4deg); box-shadow:0 -4px 0 #fff8; }
+.trees { pointer-events:none; }
+.tree { --pine:#285953; position:absolute; bottom:26%; left:3%; width:8%; height:36%; background:linear-gradient(135deg,transparent 32%,#c3d9c9 33% 36%,transparent 37%),linear-gradient(90deg,var(--pine) 48%,#1b4844 50%); clip-path:polygon(50% 0,76% 37%,66% 34%,87% 61%,74% 57%,100% 90%,54% 87%,54% 100%,46% 100%,46% 87%,0 90%,27% 57%,14% 61%,35% 34%,24% 37%); }
+.tree:nth-child(2) { left:9%; bottom:32%; height:24%; } .tree:nth-child(3) { left:38%; bottom:30%; height:24%; } .tree:nth-child(4) { left:86%; height:29%; bottom:29%; } .tree:nth-child(5) { left:92%; height:41%; bottom:24%; }
+.houses { display:flex; justify-content:space-between; align-items:flex-end; inset:0 10% 10%; pointer-events:none; }
+.house { --icing:#fff2d6; --cookie:#c98344; --edge:#814627; --tile:#ad493d; position:relative; width:29%; height:66%; padding:0; border:0; background:transparent; pointer-events:auto; border-radius:8px; transition:transform .18s; }
+.house-two { --cookie:#aa6541; --tile:#586e60; height:82%; width:32%; }
+.house-three { --cookie:#d99758; --tile:#94493b; height:70%; }
+.house::before { content:''; position:absolute; right:20%; top:8%; width:10%; height:26%; background:repeating-linear-gradient(0deg,#9c5a3b 0 8px,#cb9771 9px 10px); border-top:5px solid var(--icing); }
+.house::after { content:''; position:absolute; bottom:19%; left:3%; right:0; height:6%; background:#567b7145; border-radius:50%; z-index:-1; }
+.roof { position:absolute; z-index:2; inset:0 0 55%; background:var(--icing); clip-path:polygon(50% 0,100% 92%,97% 100%,50% 19%,3% 100%,0 92%); }
+.facade { position:absolute; inset:6% 7% 23%; clip-path:polygon(50% 0,100% 48%,100% 100%,0 100%,0 48%); background:radial-gradient(circle at 2px 1px,#8e4e312f 1px,transparent 2px) 0 0 / 9px 11px,linear-gradient(to bottom,var(--tile) 0 49%,var(--cookie) 50%); border:3px solid var(--edge); border-bottom:5px solid var(--icing); border-radius:0 0 5px 5px; }
+.facade::before { content:''; position:absolute; inset:47% 0 auto; height:8%; background:radial-gradient(ellipse at center top,var(--icing) 64%,transparent 68%) 0 0 / 12.5% 100% repeat-x; }
+.facade::after { content:''; position:absolute; width:11%; aspect-ratio:1; top:24%; left:44.5%; border:2px solid var(--icing); border-radius:50%; background:repeating-conic-gradient(#b95040 0 36deg,#ffe6bd 37deg 72deg); }
+.window { position:absolute; left:8%; bottom:12%; width:21%; height:25%; border:2px solid #fff0c8; border-radius:45% 45% 2px 2px; background:linear-gradient(90deg,transparent 44%,var(--edge) 45% 53%,transparent 54%),linear-gradient(transparent 47%,var(--edge) 48% 55%,transparent 56%),var(--lamp); box-shadow:0 0 10px var(--shine); }
+.window:nth-child(2) { left:auto; right:8%; }
+.door { position:absolute; bottom:-2px; left:37%; width:26%; height:35%; border:3px solid var(--icing); border-radius:50% 50% 0 0; background:radial-gradient(circle at 74% 62%,#ffe598 0 2px,transparent 2.5px),repeating-linear-gradient(90deg,#703d30 0 6px,#834a37 7px 8px); }
+.house-label { position:absolute; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap; background:#304d40; color:#fff0cf; padding:.36em .75em; border:1px solid #c7a76f; border-radius:3px; font-weight:bold; font-size:clamp(.68rem,1.35vw,1.1rem); }
+.candy { position:absolute; bottom:11%; width:44px; height:21%; padding:0; border:0; border-radius:10px; background:transparent; }
+.candy-one { left:3%; transform:rotate(-11deg); } .candy-two { right:3%; transform:rotate(12deg) scaleX(-1); }
+.candy-hook { position:absolute; left:20%; top:4%; width:61%; height:33%; border:7px solid #fff4df; border-bottom:0; border-left-color:#c65145; border-radius:22px 22px 0 0; }
+.candy::after { content:''; position:absolute; right:19%; top:35%; bottom:0; width:7px; border-radius:0 0 4px 4px; background:repeating-linear-gradient(-38deg,#fff0d9 0 6px,#bd4c43 7px 12px); }
+#snow { width:100%; height:100%; pointer-events:none; }
+.footnote { font-size:.75rem; letter-spacing:.06em; color:var(--muted); margin:1.25rem auto; } .footnote::before { content:'✧'; color:var(--accent); margin-right:.65em; }
+#wish { width:min(26rem,90%); padding:2.5rem 1.75rem; color:#32493b; background:#fff3da; border:4px double #ae8150; border-radius:14px; box-shadow:0 16px 70px #0c201e70; }
+#wish::backdrop { background:#092722bf; } #wish h2 { margin:.3em 0; font-size:2.1rem; } #wish p { line-height:1.6; } #wish button { color:#fff3da; background:#325448; } .burst { display:inline-block; color:#a34a35; font-size:2rem; }
+@media (hover:hover) { .house:hover { transform:translateY(-4px); } .candy:hover { filter:drop-shadow(0 0 4px #ffea9a); } #theme-toggle:hover { background:var(--accent); color:var(--paper); } }
+@media(max-width:600px) { .village { height:clamp(260px,63vw,350px); } .houses { inset:0 4% 17%; } .house { height:59%; } .house-two { height:72%; } .house-three { height:62%; } .house-label { white-space:normal; width:100%; line-height:1.1; padding:.3em .12em; } .facade { bottom:26%; } .candy { bottom:0; height:16%; min-height:44px; } .candy-one { left:1%; } .candy-two { right:1%; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } #snow { display:none; } }
