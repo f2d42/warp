@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warp"
+version = "0.1.0"
+description = "A Python command-line tool"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+warp = "warp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
